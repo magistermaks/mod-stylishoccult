@@ -5,17 +5,15 @@ plugins {
 
 repositories {
     maven { url "https://maven.shedaniel.me/" }
-    maven { url "https://maven.terraformersmc.com" }
     maven { url "https://maven.bai.lol" }
-    maven { url "https://server.bbkr.space/artifactory/libs-release" }
     maven { url 'https://maven.blamejared.com' }
+    maven { url 'https://staging.alexiil.uk/maven/' }
+    maven { url 'https://maven.terraformersmc.com' }
 
     maven {
-        allowInsecureProtocol = true
-        url 'http://darktree.net/maven'
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
     }
-
-    mavenLocal()
 }
 
 sourceCompatibility = JavaVersion.VERSION_17
@@ -42,8 +40,8 @@ dependencies {
     modRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // Interference API
-    modImplementation "net.darktree:interference:${project.interference_version}"
-    include "net.darktree:interference:${project.interference_version}"
+    modImplementation "maven.modrinth:fTxv4H4p:o5dbvi1E"
+    include "maven.modrinth:fTxv4H4p:o5dbvi1E"
 
     // What the hell is that?
     modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${project.wthit_version}"
@@ -58,8 +56,8 @@ dependencies {
     modImplementation "vazkii.patchouli:Patchouli:${project.patchouli_version}-FABRIC"
 
     // Loot Boxes
-    modImplementation "net.darktree:lootboxes:${project.lootboxes_version}"
-    include "net.darktree:lootboxes:${project.lootboxes_version}"
+    modImplementation "maven.modrinth:boP1PmxA:BZr2APE0"
+    include "maven.modrinth:boP1PmxA:BZr2APE0"
 
 //    // JMXL
 //    modImplementation "net.darktree:JMXL:${project.jmxl_version}"

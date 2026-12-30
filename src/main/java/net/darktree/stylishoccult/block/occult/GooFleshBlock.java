@@ -31,6 +31,7 @@ import java.util.Random;
 
 public class GooFleshBlock extends SimpleBlock implements ImpureBlock {
 
+	private static final Vec3d SLOWDOWN_VECTOR = new Vec3d(0.95, 0.95, 0.95);
 	public static final BooleanProperty TOP = BooleanProperty.of("top");
 	private static final VoxelShape BOX = Voxels.shape(0, 0, 0, 16, 15, 16);
 
@@ -87,7 +88,7 @@ public class GooFleshBlock extends SimpleBlock implements ImpureBlock {
 
 	@Override
 	public void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
-		entity.slowMovement( state, new Vec3d(0.95, 0.95, 0.95) );
+		entity.slowMovement(state, SLOWDOWN_VECTOR);
 	}
 
 	@Override
