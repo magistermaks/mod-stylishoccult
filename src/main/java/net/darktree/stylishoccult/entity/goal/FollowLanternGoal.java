@@ -1,7 +1,8 @@
 package net.darktree.stylishoccult.entity.goal;
 
-import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.entity.SporeEntity;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -33,8 +34,9 @@ public class FollowLanternGoal extends Goal {
 
 		for (int i = 0; i < 10; ++i) {
 			BlockPos target = pos.add(random.nextInt(20) - 10, random.nextInt(6) - 3, random.nextInt(20) - 10);
+			Block block = world.getBlockState(target).getBlock();
 
-			if (this.world.getBlockState(target).getBlock() == ModBlocks.FIERY_LANTERN) {
+			if (block == Blocks.LANTERN || block == Blocks.SOUL_LANTERN) {
 				return Vec3d.ofCenter(target);
 			}
 		}

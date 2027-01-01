@@ -34,7 +34,6 @@ public class ModBlocks {
 	public static final ArrayList<Block> RUNESTONES = new ArrayList<>();
 
 	public static final Block LAVA_DEMON = RegUtil.block("lava_demon", new LavaDemonBlock());
-	public static final Block FIERY_LANTERN = RegUtil.block("fiery_lantern", new FieryLanternBlock());
 	public static final Block SPARK_VENT = RegUtil.block("spark_vent", new SparkVentBlock());
 	public static final Block GROWTH = RegUtil.block("growth", new GrowthBlock());
 	public static final Block NETHER_GRASS = RegUtil.block("nether_grass", new NetherGrassBlock(FabricBlockSettings.of(Material.REPLACEABLE_PLANT, MapColor.RED).requiresTool().noCollision().breakInstantly().sounds(BlockSoundGroup.NETHER_SPROUTS)));
@@ -149,7 +148,6 @@ public class ModBlocks {
 
 		BlockRenderLayerMap.INSTANCE.putBlock(LAVA_STONE, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(LAVA_DEMON, RenderLayer.getCutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(FIERY_LANTERN, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(NETHER_GRASS, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(NETHER_FERN, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(GROWTH, RenderLayer.getCutout());
