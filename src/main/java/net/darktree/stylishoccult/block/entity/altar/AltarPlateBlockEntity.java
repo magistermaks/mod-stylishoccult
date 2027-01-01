@@ -1,6 +1,6 @@
 package net.darktree.stylishoccult.block.entity.altar;
 
-import net.darktree.stylishoccult.advancement.Criteria;
+import net.darktree.stylishoccult.advancement.ModCriteria;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.block.entity.BlockEntities;
 import net.darktree.stylishoccult.block.rune.VerticalRuneLink;
@@ -214,7 +214,7 @@ public class AltarPlateBlockEntity extends SimpleBlockEntity {
 			}
 		}
 
-		Criteria.RITUAL.trigger(world, pos, new ItemStack(ritual.catalyst), new ItemStack(ritual.product));
+		ModCriteria.RITUAL.trigger(world, pos, new ItemStack(ritual.catalyst), new ItemStack(ritual.product));
 		Sounds.TRANSMUTE.play(world, pos);
 	}
 
@@ -311,7 +311,7 @@ public class AltarPlateBlockEntity extends SimpleBlockEntity {
 		world.playSound(null, pos, event, SoundCategory.BLOCKS, 1, 1 + world.random.nextFloat() / 2.0f);
 	}
 
-	public NbtCompound writeNbt(NbtCompound nbt) {
+	public void writeNbt(NbtCompound nbt) {
 		nbt.put("catalyst", this.catalyst.writeNbt(new NbtCompound()));
 		nbt.putInt("pickup", this.pickup);
 		nbt.putBoolean("active", this.active);
@@ -330,8 +330,7 @@ public class AltarPlateBlockEntity extends SimpleBlockEntity {
 		}
 
 		nbt.put("ring", ring);
-
-		return super.writeNbt(nbt);
+		super.writeNbt(nbt);
 	}
 
 	@Override

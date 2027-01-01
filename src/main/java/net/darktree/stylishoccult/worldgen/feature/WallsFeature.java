@@ -1,5 +1,6 @@
 package net.darktree.stylishoccult.worldgen.feature;
 
+import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import net.darktree.lootboxes.LootBoxes;
 import net.darktree.stylishoccult.StylishOccult;
@@ -8,20 +9,22 @@ import net.darktree.stylishoccult.tag.ModTags;
 import net.darktree.stylishoccult.utils.Directions;
 import net.darktree.stylishoccult.utils.RandUtils;
 import net.darktree.stylishoccult.utils.SimpleFeature;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.CandleBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.StructureWorldAccess;
-import net.minecraft.world.gen.CountConfig;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
-import net.minecraft.world.gen.decorator.Decorator;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.placementmodifier.CountMultilayerPlacementModifier;
+import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 
 public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
@@ -34,8 +37,8 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 	public boolean generate(StructureWorldAccess world, ChunkGenerator chunkGenerator, Random random, BlockPos pos, DefaultFeatureConfig config) {
 		BlockPos target = pos.down();
 
-		if (RandUtils.getBool(StylishOccult.SETTING.wall_chance, random) && world.getBlockState(target).isSolidBlock(world, target)) {
-			generateWall(getAxis(random), world, target, RandUtils.rangeInt(2, 5, random), (float) RandUtils.rangeInt(83, 90, random), random);
+		if (RandUtils.nextBool(StylishOccult.SETTING.wall_chance, random) && world.getBlockState(target).isSolidBlock(world, target)) {
+			generateWall(getAxis(random), world, target, RandUtils.nextInt(2, 5, random), (float) RandUtils.nextInt(83, 90, random), random);
 			decorate(world, target, random);
 			this.debugWrite(target);
 		}
@@ -66,11 +69,11 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 		boolean hasChild = true;
 
 		int ah = height, ad = 0;
-		while (RandUtils.getBool(chance, random)) {
+		while (RandUtils.nextBool(chance, random)) {
 			ah += random.nextInt(2) - 2;
 			ad --;
 
-			if (hasChild && RandUtils.getBool(25.0f, random)) {
+			if (hasChild && RandUtils.nextBool(25.0f, random)) {
 				generateWall(child, world, pos.offset(axis, ad), ah + 1, chance, random );
 				hasChild = false;
 			}
@@ -79,11 +82,11 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 		}
 
 		int bh = height, bd = 0;
-		while (RandUtils.getBool(chance, random)) {
+		while (RandUtils.nextBool(chance, random)) {
 			bh += random.nextInt(2) - 2;
 			bd ++;
 
-			if (hasChild && RandUtils.getBool(25.0f, random)) {
+			if (hasChild && RandUtils.nextBool(25.0f, random)) {
 				generateWall(child, world, pos.offset(axis, bd), bh + 1, chance, random );
 				hasChild = false;
 			}
@@ -139,7 +142,7 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 		// pick random candidates
 		Collections.shuffle(qualified, random);
-		int slots = RandUtils.rangeInt(0, 5, random);
+		int slots = RandUtils.nextInt(0, 5, random);
 
 		for (BlockPos position : qualified) {
 			if (slots > 0) {
@@ -154,18 +157,18 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 	private void placeRandomDecoration(StructureWorldAccess world, BlockPos pos, Random random, int base) {
 		int height = pos.getY() - base;
 
-		if (height > 2 || random.nextInt(3) == 0) {
-			world.setBlockState(pos, Blocks.CANDLE.getDefaultState()
+		if (height > 2 || random.nextInt(2) == 0) {
+			placeBlock(world, pos, Blocks.CANDLE.getDefaultState()
 					.with(CandleBlock.CANDLES, random.nextInt(4) + 1)
-					.with(CandleBlock.LIT, random.nextInt(8) != 0), 3);
+					.with(CandleBlock.LIT, random.nextInt(8) != 0));
 		} else {
-			world.setBlockState(pos, LootBoxes.URN_BLOCK.getDefaultState(), 3);
+			placeBlock(world, pos, LootBoxes.URN_BLOCK.getDefaultState());
 		}
 	}
 
 	private static boolean touchesRunes(BlockView world, BlockPos origin) {
-		for (Direction direction : Directions.HORIZONTAL){
-			if(world.getBlockState(origin.offset(direction)).getBlock() instanceof RuneBlock) {
+		for (Direction direction : Directions.HORIZONTAL) {
+			if (world.getBlockState(origin.offset(direction)).getBlock() instanceof RuneBlock) {
 				return true;
 			}
 		}
@@ -174,10 +177,11 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 	}
 
 	private void generateRune(StructureWorldAccess world, BlockPos pos, Random random) {
-		if (RandUtils.getBool(StylishOccult.SETTING.wall_rune_chance, random)) {
-			world.setBlockState(pos, ModTags.RUNES.getRandom(random).getDefaultState().with(RuneBlock.FROZEN, true), 3);
+		if (RandUtils.nextBool(StylishOccult.SETTING.wall_rune_chance, random)) {
+			BlockState state = RandUtils.pickFromTag(ModTags.RUNES, random, Blocks.AIR).getDefaultState().with(RuneBlock.FROZEN, true);
+			placeBlock(world, pos, state);
 		} else {
-			world.setBlockState(pos, ModTags.RUNIC_WALL.getRandom(random).getDefaultState(), 3);
+			placeBlock(world, pos, RandUtils.pickFromTag(ModTags.RUNIC_WALL, random, Blocks.AIR));
 		}
 	}
 
@@ -187,10 +191,14 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 	@Override
 	public ConfiguredFeature<?, ?> configure() {
-		return configure( new DefaultFeatureConfig() )
-				.decorate( Decorator.COUNT_MULTILAYER.configure(
-						new CountConfig(1)
-				) );
+		return new ConfiguredFeature<>(this, new DefaultFeatureConfig());
+	}
+
+	@Override
+	public List<PlacementModifier> modifiers() {
+		return ImmutableList.of(
+				CountMultilayerPlacementModifier.of(1)
+		);
 	}
 
 }

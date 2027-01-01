@@ -49,7 +49,7 @@ public class FieryLanternBlock extends SimpleBlock implements Waterloggable {
 
 	@Override
 	public void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
-		world.getBlockTickScheduler().schedule(pos, this, 20);
+		world.createAndScheduleBlockTick(pos, this, 20);
 	}
 
 	@Override
@@ -60,7 +60,7 @@ public class FieryLanternBlock extends SimpleBlock implements Waterloggable {
 			}
 		}
 
-		world.getBlockTickScheduler().schedule(pos, this, 20);
+		world.createAndScheduleBlockTick(pos, this, 20);
 	}
 
 	@Override
@@ -108,7 +108,7 @@ public class FieryLanternBlock extends SimpleBlock implements Waterloggable {
 	@Override
 	public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState newState, WorldAccess world, BlockPos pos, BlockPos posFrom) {
 		if (state.get(WATERLOGGED)) {
-			world.getFluidTickScheduler().schedule(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+			world.createAndScheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
 		}
 
 		return attachedDirection(state).getOpposite() == direction && !state.canPlaceAt(world, pos) ? Blocks.AIR.getDefaultState() : super.getStateForNeighborUpdate(state, direction, newState, world, pos, posFrom);
@@ -127,7 +127,7 @@ public class FieryLanternBlock extends SimpleBlock implements Waterloggable {
 	@Override
 	@Environment(EnvType.CLIENT)
 	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
-		if (!state.get(WATERLOGGED) || RandUtils.getBool(50, random)) {
+		if (!state.get(WATERLOGGED) || RandUtils.nextBool(50, random)) {
 			world.addParticle(Particles.ORBITING_SPARK, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.0D, 0.0D, 0.0D);
 		}
 	}

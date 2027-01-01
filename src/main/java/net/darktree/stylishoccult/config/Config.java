@@ -84,10 +84,11 @@ public class Config<T> {
 
 	}
 
+	/**
+	 * Used to mark classes that need to be recursively added to the config
+	 */
 	public interface ConfigProperty {
-		// TODO we really should call this somewhere
-		// TODO structures can cause epic crashing if not configured correctly rn
-		default void validate() {}
+
 	}
 
 	public interface HeaderProvider {
@@ -459,10 +460,17 @@ public class Config<T> {
 		String value = config.get(key);
 		if (value == null) return def;
 
-		Object parsed = parse(clazz, value);
+		Object parsed;
+
+		try {
+			parsed = parse(clazz, value);
+		} catch (Exception exception) {
+			LOGGER.warn("Failed to parse config entry '" + value + "' as type '" + clazz.getName() + "'!");
+			return def;
+		}
 
 		if (parsed == null) {
-			LOGGER.warn("Filed to map config entry to type!");
+			LOGGER.warn("Failed to map config entry to type!");
 			return def;
 		}
 

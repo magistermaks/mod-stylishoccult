@@ -11,13 +11,15 @@
 		"LivingEntityMixin",
 		"PlayerEntityMixin",
 		"ServerAdvancementLoaderMixin",
-		"StatusEffectInstanceAccessor"
+		"StatusEffectInstanceAccessor",
+		"StructureFeatureAccessor"
 	],
 	"client": [
 		"BackgroundRendererMixin",
-		"BookIconMixin",
 		"CameraMixin",
 		"InGameHudMixin",
+		"PatchouliBookIcon",
+		"PatchouliTextureIconMixin",
 		"PlayerEntityClientMixin"
 	],
 	"injectors": {

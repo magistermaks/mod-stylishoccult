@@ -2,7 +2,7 @@ package net.darktree.stylishoccult.block.occult;
 
 import net.darktree.interference.Voxels;
 import net.darktree.stylishoccult.StylishOccult;
-import net.darktree.stylishoccult.advancement.Criteria;
+import net.darktree.stylishoccult.advancement.ModCriteria;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.block.occult.api.FullFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.ImpureBlock;
@@ -44,7 +44,7 @@ public class PassiveFleshBlock extends FullFleshBlock implements ImpureBlock {
 
 	@Override
 	public void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-		if (StylishOccult.SETTING.infinite_flesh_growth && RandUtils.getBool(5f, random)) {
+		if (StylishOccult.SETTING.infinite_flesh_growth && RandUtils.nextBool(5f, random)) {
 			world.setBlockState(pos, ModBlocks.DEFAULT_FLESH.getDefaultState());
 		}
 	}
@@ -111,7 +111,7 @@ public class PassiveFleshBlock extends FullFleshBlock implements ImpureBlock {
 
 	public void ascend(World world, BlockPos.Mutable pos) {
 		world.setBlockState(pos, ModBlocks.DEFAULT_FLESH.getDefaultState());
-		Criteria.ASCEND.trigger(world, pos);
+		ModCriteria.ASCEND.trigger(world, pos);
 	}
 
 }

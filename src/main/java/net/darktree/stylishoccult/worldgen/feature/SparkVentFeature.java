@@ -1,5 +1,6 @@
 package net.darktree.stylishoccult.worldgen.feature;
 
+import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.block.ModBlocks;
@@ -13,12 +14,13 @@ import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.StructureWorldAccess;
-import net.minecraft.world.gen.CountConfig;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
-import net.minecraft.world.gen.decorator.Decorator;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.placementmodifier.CountMultilayerPlacementModifier;
+import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 
+import java.util.List;
 import java.util.Random;
 
 public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
@@ -32,8 +34,7 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 	@Override
 	public boolean generate(StructureWorldAccess world, ChunkGenerator chunkGenerator, Random random, BlockPos pos, DefaultFeatureConfig config) {
-
-		if (!RandUtils.getBool(StylishOccult.SETTING.spark_vent_chance, random)) {
+		if (!RandUtils.nextBool(StylishOccult.SETTING.spark_vent_chance, random)) {
 			return false;
 		}
 
@@ -47,7 +48,7 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 			BlockPos source = vent.down();
 			if (world.getBlockState(source).getBlock() == Blocks.NETHERRACK) {
 
-				if( BlockUtils.touchesAir(world, source) ) {
+				if (BlockUtils.touchesAir(world, source)) {
 					return false;
 				}
 
@@ -55,7 +56,7 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 				if (world.getBlockState(floor).getBlock() == Blocks.NETHERRACK) {
 
 					boolean hasSource = generateSource(world, random, source);
-					world.setBlockState(vent, VENT.with(SparkVentBlock.ACTIVE, hasSource), 2);
+					placeBlock(world, vent, VENT.with(SparkVentBlock.ACTIVE, hasSource));
 
 					this.debugWrite(pos);
 					return true;
@@ -68,11 +69,11 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 	}
 
 	private boolean generateSource(StructureWorldAccess world, Random random, BlockPos pos) {
-		if( RandUtils.getBool(95.0f, random) ) {
-			world.setBlockState(pos, LAVA, 2);
+		if (RandUtils.nextBool(95.0f, random)) {
+			placeBlock(world, pos, LAVA);
 
-			for (int i = random.nextInt(9); i > 0; i --) {
-				Direction dir = RandUtils.getEnum(Direction.class, random);
+			for (int i = random.nextInt(10); i > 0; i --) {
+				Direction dir = RandUtils.pickFromEnum(Direction.class, random);
 
 				if (dir != Direction.UP) {
 					BlockPos tmp = pos.offset(dir);
@@ -81,7 +82,7 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 						Block block = world.getBlockState(tmp).getBlock();
 						if (block == Blocks.NETHERRACK || block == Blocks.LAVA) {
-							world.setBlockState(tmp, LAVA, 2);
+							placeBlock(world, tmp, LAVA);
 							pos = tmp;
 						}
 
@@ -100,10 +101,14 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 	@Override
 	public ConfiguredFeature<?, ?> configure() {
-		return configure( new DefaultFeatureConfig() )
-				.decorate( Decorator.COUNT_MULTILAYER.configure(
-						new CountConfig(1)
-				) );
+		return new ConfiguredFeature<>(this, new DefaultFeatureConfig());
+	}
+
+	@Override
+	public List<PlacementModifier> modifiers() {
+		return ImmutableList.of(
+				CountMultilayerPlacementModifier.of(3)
+		);
 	}
 
 }

@@ -1,0 +1,12 @@
+{
+	"type": "stylish_occult:sanctum",
+	"config": {
+		"start_pool": "stylish_occult:sanctum/start",
+		"size": 7
+	},
+	"biomes": "#stylish_occult:has_structure/sanctum",
+	"spawn_overrides": {
+
+	},
+	"adapt_noise": true
+}
