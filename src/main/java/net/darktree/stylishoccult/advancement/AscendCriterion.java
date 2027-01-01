@@ -14,6 +14,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+/**
+ * Triggered when a living entity is killed on flesh and activates the flesh around
+ */
 public class AscendCriterion extends AbstractCriterion<AscendCriterion.Conditions> {
 
 	static final Identifier ID = new ModIdentifier("ascend");

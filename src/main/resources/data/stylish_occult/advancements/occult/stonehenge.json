@@ -19,9 +19,17 @@
 		"stonehenge": {
 			"trigger": "minecraft:location",
 			"conditions": {
-				"location": {
-					"feature": "stylish_occult:stonehenge"
-				}
+				"player": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"location": {
+								"structure": "stylish_occult:stonehenge"
+							}
+						}
+					}
+				]
 			}
 		}
 	},
