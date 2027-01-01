@@ -98,9 +98,6 @@ public class Settings {
 	public int max_search_radius = 4;
 
 	@Config.Entry(group="other", min=0)
-	public int poison_time_min = 40;
-
-	@Config.Entry(group="other", min=0)
 	public int rune_blood_yield = 100;
 
 	@Config.Entry(group="other", min=1, restart=true)
