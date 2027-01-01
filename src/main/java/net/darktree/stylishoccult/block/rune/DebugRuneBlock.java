@@ -7,7 +7,7 @@ import net.darktree.stylishoccult.script.engine.Script;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.text.TranslatableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -33,7 +33,7 @@ public class DebugRuneBlock extends RuneBlock {
 			if (script != null) {
 				Network.DEBUG.send(player, pos, script);
 			} else {
-				player.sendMessage(new TranslatableText("tooltip." + StylishOccult.NAMESPACE + ".debug_unavailable"), false);
+				player.sendMessage(Text.translatable("tooltip." + StylishOccult.NAMESPACE + ".debug_unavailable"), false);
 			}
 		}
 

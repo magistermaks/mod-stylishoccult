@@ -4,9 +4,9 @@ import net.darktree.stylishoccult.loot.LootContext;
 import net.darktree.stylishoccult.loot.LootTable;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.random.Random;
 
 import java.util.List;
-import java.util.Random;
 
 public class ConditionEntry extends AbstractEntry {
 

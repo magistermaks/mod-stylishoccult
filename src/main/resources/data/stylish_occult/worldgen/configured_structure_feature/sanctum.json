@@ -1,5 +1,6 @@
 {
 	"type": "stylish_occult:sanctum",
+	"start_pool": "stylish_occult:sanctum/start",
 	"config": {
 		"start_pool": "stylish_occult:sanctum/start",
 		"size": 7

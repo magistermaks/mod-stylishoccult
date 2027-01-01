@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.block.occult;
 
-import net.darktree.interference.Voxels;
 import net.darktree.interference.api.LookAtEvent;
 import net.darktree.stylishoccult.block.BuildingBlock;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
@@ -11,6 +10,7 @@ import net.darktree.stylishoccult.overlay.PlayerEntityMadnessDuck;
 import net.darktree.stylishoccult.sounds.Sounds;
 import net.darktree.stylishoccult.utils.OccultHelper;
 import net.darktree.stylishoccult.utils.RegUtil;
+import net.darktree.stylishoccult.utils.Voxels;
 import net.minecraft.block.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;

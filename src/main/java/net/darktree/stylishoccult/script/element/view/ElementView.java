@@ -4,7 +4,6 @@ import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.script.element.StackElement;
 import net.darktree.stylishoccult.utils.ModIdentifier;
 import net.minecraft.text.Text;
-import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,7 +44,7 @@ public class ElementView {
 	 * Get the name of this component
 	 */
 	public Text getHead() {
-		return new TranslatableText(this.title);
+		return Text.literal(this.title);
 	}
 
 	/**

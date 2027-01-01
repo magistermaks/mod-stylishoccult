@@ -1,16 +1,12 @@
 package net.darktree.stylishoccult.block.occult;
 
-import net.darktree.interference.Voxels;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.FullFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.ImpureBlock;
 import net.darktree.stylishoccult.loot.LootTable;
 import net.darktree.stylishoccult.loot.LootTables;
-import net.darktree.stylishoccult.utils.OccultHelper;
-import net.darktree.stylishoccult.utils.RandUtils;
-import net.darktree.stylishoccult.utils.RegUtil;
-import net.darktree.stylishoccult.utils.SimpleBlock;
+import net.darktree.stylishoccult.utils.*;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Material;
@@ -23,13 +19,12 @@ import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
-
-import java.util.Random;
 
 public class TentacleBlock extends SimpleBlock implements ImpureBlock, FoliageFleshBlock {
 
@@ -94,7 +89,7 @@ public class TentacleBlock extends SimpleBlock implements ImpureBlock, FoliageFl
 
 		if (isValid(up, 0) != isValid(down, 0)) {
 
-			Random random = new Random(ctx.getWorld().getTime() / 10);
+			Random random = Random.create(ctx.getWorld().getTime() / 10);
 			int fallback = RandUtils.nextInt(1, 6, random) + 1;
 
 			int size = Math.max(getSize(up, fallback), getSize(down, fallback)) - 1;

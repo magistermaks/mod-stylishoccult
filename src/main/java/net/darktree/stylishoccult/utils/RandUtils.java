@@ -2,10 +2,9 @@ package net.darktree.stylishoccult.utils;
 
 import net.minecraft.tag.TagKey;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryEntry;
-
-import java.util.Random;
 
 public class RandUtils {
 

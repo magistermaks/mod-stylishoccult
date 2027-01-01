@@ -14,6 +14,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.CandleBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
@@ -25,7 +26,6 @@ import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 
@@ -141,7 +141,7 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 		}
 
 		// pick random candidates
-		Collections.shuffle(qualified, random);
+		Collections.shuffle(qualified, new java.util.Random(random.nextInt()));
 		int slots = RandUtils.nextInt(0, 5, random);
 
 		for (BlockPos position : qualified) {

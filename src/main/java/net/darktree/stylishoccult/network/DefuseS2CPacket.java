@@ -20,8 +20,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 public class DefuseS2CPacket {
 
@@ -39,7 +38,7 @@ public class DefuseS2CPacket {
 
 	private void apply(PlayerEntity player, BlockPos pos) {
 		if (player != null && player.world != null) {
-			Random random = player.world.random;
+			Random random = player.world.getRandom();
 
 			for(Direction direction : Directions.ALL) {
 				BlockPos target = pos.offset(direction);

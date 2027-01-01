@@ -2,14 +2,15 @@ package net.darktree.stylishoccult.sounds;
 
 import net.darktree.stylishoccult.overlay.PlayerEntityMadnessDuck;
 import net.minecraft.client.sound.MovingSoundInstance;
+import net.minecraft.entity.player.PlayerEntity;
 
 public class HeartbeatSoundInstance extends MovingSoundInstance {
 
 	private final PlayerEntityMadnessDuck player;
 
-	public HeartbeatSoundInstance(PlayerEntityMadnessDuck player) {
-		super(Sounds.HEARTBEAT.event, Sounds.HEARTBEAT.category);
-		this.player = player;
+	public HeartbeatSoundInstance(PlayerEntity player) {
+		super(Sounds.HEARTBEAT.event, Sounds.HEARTBEAT.category, player.getRandom());
+		this.player = (PlayerEntityMadnessDuck) player;
 	}
 
 	@Override

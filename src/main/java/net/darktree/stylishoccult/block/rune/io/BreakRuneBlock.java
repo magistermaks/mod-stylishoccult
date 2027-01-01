@@ -20,10 +20,10 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
 
-import java.util.Random;
 import java.util.function.Consumer;
 
 // TODO cleanup
@@ -104,7 +104,7 @@ public class BreakRuneBlock extends TimedRuneBlock implements TargetingRune {
 		if (world instanceof ServerWorld server) {
 			BlockEntity entity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
 			getDroppedStacks(state, server, pos, entity, null, ItemStack.EMPTY).forEach(stack -> script.ring.push(new ItemElement(stack), world, pos));
-			state.onStacksDropped(server, pos, ItemStack.EMPTY);
+			state.onStacksDropped(server, pos, ItemStack.EMPTY, false);
 		}
 
 		boolean replaced = world.setBlockState(pos, world.getFluidState(pos).getBlockState(), 3, 512);

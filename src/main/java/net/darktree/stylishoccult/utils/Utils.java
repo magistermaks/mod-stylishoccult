@@ -3,7 +3,7 @@ package net.darktree.stylishoccult.utils;
 import com.google.common.collect.ImmutableMap;
 import net.darktree.stylishoccult.StylishOccult;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.TranslatableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.math.Box;
 
@@ -18,7 +18,7 @@ public class Utils {
 	}
 
 	public static MutableText tooltip(String text, Object... args) {
-		return new TranslatableText("tooltip." + StylishOccult.NAMESPACE + "." + text, args).formatted(Formatting.GRAY);
+		return Text.translatable("tooltip." + StylishOccult.NAMESPACE + "." + text, args).formatted(Formatting.GRAY);
 	}
 
 	public static <T extends Enum<T>, V> ImmutableMap<T, V> enumMapOf(Class<T> clazz, Function<T, V> supplier) {

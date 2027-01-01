@@ -12,8 +12,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.CandleBlock;
 import net.minecraft.structure.processor.StructureProcessorType;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 public class SanctumStructureProcessor extends SimpleStructureProcessor {
 	public static final StructureProcessorType<?> INSTANCE = WorldGen.addProcessorType("sanctum", SanctumStructureProcessor::new);

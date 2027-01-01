@@ -302,6 +302,11 @@ public class CraftRuneBlock extends TransferRuneBlock {
 		}
 
 		@Override
+		public ItemStack transferSlot(PlayerEntity player, int index) {
+			return null;
+		}
+
+		@Override
 		public void onContentChanged(Inventory inventory) {
 			// noop
 		}

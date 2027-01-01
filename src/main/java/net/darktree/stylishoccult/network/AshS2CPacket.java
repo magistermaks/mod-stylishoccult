@@ -15,8 +15,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 public class AshS2CPacket {
 
@@ -33,10 +32,10 @@ public class AshS2CPacket {
 	}
 
 	private void apply(PlayerEntity player, BlockPos pos) {
-		if( player != null && player.world != null ) {
+		if (player != null && player.world != null) {
 			Random random = player.world.random;
 
-			for( int i = 0; i < random.nextInt(4) + 4; i ++ ) {
+			for (int i = 0; i < random.nextInt(4) + 4; i ++) {
 				player.world.addParticle(
 						ParticleTypes.ASH,
 						pos.getX() + random.nextFloat(),
@@ -48,15 +47,15 @@ public class AshS2CPacket {
 		}
 	}
 
-	public void send( ServerPlayerEntity entity, BlockPos pos ) {
+	public void send(ServerPlayerEntity entity, BlockPos pos) {
 		PacketByteBuf data = new PacketByteBuf(Unpooled.buffer());
 		data.writeBlockPos( pos );
 		ServerSidePacketRegistry.INSTANCE.sendToPlayer(entity, IDENTIFIER, data);
 	}
 
 	public void send(BlockPos pos, ServerWorld world) {
-		for(ServerPlayerEntity player : PlayerLookup.tracking(world, pos)) {
-			if( player.getBlockPos().isWithinDistance(pos, 32.0D) ) {
+		for (ServerPlayerEntity player : PlayerLookup.tracking(world, pos)) {
+			if (player.getBlockPos().isWithinDistance(pos, 32.0D)) {
 				send(player, pos);
 			}
 		}

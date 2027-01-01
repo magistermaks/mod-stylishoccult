@@ -6,8 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.structure.processor.StructureProcessorType;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 public class DeepslateStructureProcessor  extends SimpleStructureProcessor {
 	public static final StructureProcessorType<?> INSTANCE = WorldGen.addProcessorType("deepslate", DeepslateStructureProcessor::new);

@@ -3,7 +3,6 @@ package net.darktree.stylishoccult.worldgen;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import net.darktree.stylishoccult.StylishOccult;
-import net.darktree.stylishoccult.mixin.StructureFeatureAccessor;
 import net.darktree.stylishoccult.utils.ModIdentifier;
 import net.darktree.stylishoccult.utils.SimpleFeatureProvider;
 import net.darktree.stylishoccult.worldgen.feature.*;
@@ -19,15 +18,16 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.structure.processor.StructureProcessor;
 import net.minecraft.structure.processor.StructureProcessorList;
 import net.minecraft.structure.processor.StructureProcessorType;
+import net.minecraft.tag.BiomeTags;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.registry.BuiltinRegistries;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryEntry;
 import net.minecraft.util.registry.RegistryKey;
-import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.gen.GenerationStep;
 import net.minecraft.world.gen.feature.*;
+import net.minecraft.world.gen.structure.StructureType;
 
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -42,11 +42,6 @@ public class WorldGen {
 		BiomeModifications.addFeature(selector, step, RegistryKey.of(Registry.PLACED_FEATURE_KEY, id));
 	}
 
-	public static void addStructure(Identifier id, StructureFeature<StructurePoolFeatureConfig> structure, GenerationStep.Feature step) {
-		Registry.register(Registry.STRUCTURE_FEATURE, id, structure);
-		StructureFeatureAccessor.stylish_getStructureGenerationStepMap().put(structure, step);
-	}
-
 	public static StructureProcessorList addProcessorList(String name, StructureProcessor processor) {
 		return BuiltinRegistries.add(BuiltinRegistries.STRUCTURE_PROCESSOR_LIST, new ModIdentifier(name), new StructureProcessorList(ImmutableList.of(processor))).value();
 	}
@@ -55,18 +50,22 @@ public class WorldGen {
 		return StructureProcessorType.register(StylishOccult.NAMESPACE + "_" + name + "_processor", Codec.unit(supplier));
 	}
 
+	// Structures
+	public static final StructureType<StonehengeStructure> STONEHENGE = Registry.register(Registry.STRUCTURE_TYPE, ModIdentifier.of("stonehenge"), StonehengeStructure.CODEC::codec);
+	public static final StructureType<SanctumStructure> SANCTUM = Registry.register(Registry.STRUCTURE_TYPE, ModIdentifier.of("sanctum"), SanctumStructure.CODEC::codec);
+
 	// Structure processors
-	private static final StructureProcessorList STONE_DECAY_PROCESSOR = WorldGen.addProcessorList("stone_decay", new StoneStructureProcessor());
-	private static final StructureProcessorList DEEPSLATE_DECAY_PROCESSOR = WorldGen.addProcessorList("deepslate_decay", new DeepslateStructureProcessor());
-	private static final StructureProcessorList BLACKSTONE_DECAY_PROCESSOR = WorldGen.addProcessorList("blackstone_decay", new BlackstoneStructureProcessor());
-	private static final StructureProcessorList SANCTUM_PROCESSOR = WorldGen.addProcessorList("sanctum", new SanctumStructureProcessor());
+	public static final StructureProcessorList STONE_DECAY_PROCESSOR = WorldGen.addProcessorList("stone_decay", new StoneStructureProcessor());
+	public static final StructureProcessorList DEEPSLATE_DECAY_PROCESSOR = WorldGen.addProcessorList("deepslate_decay", new DeepslateStructureProcessor());
+	public static final StructureProcessorList BLACKSTONE_DECAY_PROCESSOR = WorldGen.addProcessorList("blackstone_decay", new BlackstoneStructureProcessor());
+	public static final StructureProcessorList SANCTUM_PROCESSOR = WorldGen.addProcessorList("sanctum", new SanctumStructureProcessor());
 
 	public static void init() {
 
 		// Features
 		WorldGen.addFeature(
 				"lava_demon_feature",
-				BiomeSelectors.foundInOverworld().and(BiomeSelectors.categories(Biome.Category.OCEAN).negate()),
+				BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(BiomeTags.IS_OCEAN).negate()),
 				GenerationStep.Feature.VEGETAL_DECORATION,
 				new LavaDemonFeature(DefaultFeatureConfig.CODEC)
 		);
@@ -111,19 +110,6 @@ public class WorldGen {
 				BiomeSelectors.foundInTheNether(),
 				GenerationStep.Feature.RAW_GENERATION,
 				new BoulderFeature(DefaultFeatureConfig.CODEC)
-		);
-
-		// Structures
-		WorldGen.addStructure(
-				new ModIdentifier("sanctum"),
-				new SanctumStructure(8, 4),
-				GenerationStep.Feature.SURFACE_STRUCTURES
-		);
-
-		WorldGen.addStructure(
-				new ModIdentifier("stonehenge"),
-				new StonehengeStructure(4),
-				GenerationStep.Feature.SURFACE_STRUCTURES
 		);
 
 	}

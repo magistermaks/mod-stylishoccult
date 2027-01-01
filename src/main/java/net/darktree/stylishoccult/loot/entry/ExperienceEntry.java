@@ -6,11 +6,11 @@ import net.darktree.stylishoccult.utils.RandUtils;
 import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 
 import java.util.List;
-import java.util.Random;
 
 public class ExperienceEntry extends AbstractEntry {
 

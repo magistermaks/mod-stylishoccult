@@ -5,9 +5,9 @@ import net.darktree.stylishoccult.loot.LootTable;
 import net.darktree.stylishoccult.utils.RandUtils;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.random.Random;
 
 import java.util.List;
-import java.util.Random;
 
 public class ValveEntry extends AbstractEntry {
 

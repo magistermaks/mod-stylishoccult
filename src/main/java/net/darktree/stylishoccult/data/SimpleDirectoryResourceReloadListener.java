@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import net.darktree.stylishoccult.StylishOccult;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
 
@@ -11,6 +12,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 public abstract class SimpleDirectoryResourceReloadListener implements SimpleSynchronousResourceReloadListener {
 
@@ -26,12 +28,12 @@ public abstract class SimpleDirectoryResourceReloadListener implements SimpleSyn
 	public void reload(ResourceManager manager) {
 		onReloadStart();
 
-		for(Identifier id : manager.findResources(this.path, path -> path.endsWith(".json"))) {
-			if (id.getNamespace().equals(StylishOccult.NAMESPACE)) {
-				try (InputStream stream = manager.getResource(id).getInputStream()) {
-					apply(id, new InputStreamReader(stream, StandardCharsets.UTF_8));
+		for (Map.Entry<Identifier, Resource> entry : manager.findResources(this.path, path -> path.toString().endsWith(".json")).entrySet()) {
+			if (entry.getKey().getNamespace().equals(StylishOccult.NAMESPACE)) {
+				try (InputStream stream = entry.getValue().getInputStream()) {
+					apply(entry.getKey(), new InputStreamReader(stream, StandardCharsets.UTF_8));
 				} catch (Exception e) {
-					StylishOccult.LOGGER.error("Error occurred while loading resource json: " + id, e);
+					StylishOccult.LOGGER.error("Error occurred while loading resource json: {}", entry.getKey(), e);
 				}
 			}
 		}

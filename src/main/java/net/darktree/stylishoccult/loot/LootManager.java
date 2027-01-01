@@ -7,15 +7,15 @@ import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
 
 public class LootManager {
 
-	private static final Random random = new Random();
+	private static final Random random = Random.create();
 
 	public static LootTable create() {
 		return new LootTable();

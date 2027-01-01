@@ -3,11 +3,11 @@ package net.darktree.stylishoccult.loot;
 import net.darktree.stylishoccult.loot.entry.*;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.random.Random;
 
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class LootTable {
 

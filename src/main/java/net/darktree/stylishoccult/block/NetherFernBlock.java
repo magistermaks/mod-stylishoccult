@@ -1,8 +1,8 @@
 package net.darktree.stylishoccult.block;
 
-import net.darktree.interference.Voxels;
 import net.darktree.interference.api.DropsItself;
 import net.darktree.stylishoccult.StylishOccult;
+import net.darktree.stylishoccult.utils.Voxels;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.entity.Entity;

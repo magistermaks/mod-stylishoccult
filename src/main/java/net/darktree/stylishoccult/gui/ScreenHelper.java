@@ -8,7 +8,7 @@ import net.darktree.stylishoccult.StylishOccult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.TranslatableText;
+import net.minecraft.text.Text;
 
 import java.util.function.Consumer;
 
@@ -32,7 +32,7 @@ public class ScreenHelper {
 	}
 
 	public static MutableText text(String text, Object... args) {
-		return new TranslatableText("gui." + StylishOccult.NAMESPACE + "." + text, args);
+		return Text.translatable("gui." + StylishOccult.NAMESPACE + "." + text, args);
 	}
 
 }

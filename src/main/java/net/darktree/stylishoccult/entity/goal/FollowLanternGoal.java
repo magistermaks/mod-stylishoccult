@@ -5,9 +5,8 @@ import net.darktree.stylishoccult.entity.SporeEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
-
-import java.util.Random;
 
 public class FollowLanternGoal extends Goal {
 

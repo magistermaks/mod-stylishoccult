@@ -34,14 +34,15 @@ dependencies {
 
     // Fabric API
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api-deprecated:${project.fabric_version}"
 
     // Mod Menu
     modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
     modRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // Interference API
-    modImplementation "maven.modrinth:fTxv4H4p:o5dbvi1E"
-    include "maven.modrinth:fTxv4H4p:o5dbvi1E"
+    modImplementation "maven.modrinth:fTxv4H4p:${project.interference_version}"
+    include "maven.modrinth:fTxv4H4p:${project.interference_version}"
 
     // What the hell is that?
     modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${project.wthit_version}"
@@ -56,8 +57,8 @@ dependencies {
     modImplementation "vazkii.patchouli:Patchouli:${project.patchouli_version}-FABRIC"
 
     // Loot Boxes
-    modImplementation "maven.modrinth:boP1PmxA:BZr2APE0"
-    include "maven.modrinth:boP1PmxA:BZr2APE0"
+    modImplementation "maven.modrinth:boP1PmxA:${project.loot_urns_version}"
+    include "maven.modrinth:boP1PmxA:${project.loot_urns_version}"
 
 //    // JMXL
 //    modImplementation "net.darktree:JMXL:${project.jmxl_version}"

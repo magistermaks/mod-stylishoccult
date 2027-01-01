@@ -11,8 +11,7 @@
 		"LivingEntityMixin",
 		"PlayerEntityMixin",
 		"ServerAdvancementLoaderMixin",
-		"StatusEffectInstanceAccessor",
-		"StructureFeatureAccessor"
+		"StatusEffectInstanceAccessor"
 	],
 	"client": [
 		"BackgroundRendererMixin",
