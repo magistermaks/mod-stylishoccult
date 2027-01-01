@@ -29,7 +29,7 @@ public abstract class BackgroundRendererMixin {
 	}
 
 	@Inject(method="applyFog", at=@At("TAIL"))
-	private static void stylish_applyFog(Camera camera, BackgroundRenderer.FogType fogType, float viewDistance, boolean thickFog, CallbackInfo info) {
+	private static void stylish_applyFog(Camera camera, BackgroundRenderer.FogType fogType, float viewDistance, boolean thickFog, float tickDelta, CallbackInfo ci) {
 		if (SubmersionExtension.under_blood) {
 			RenderSystem.setShaderFogStart(1);
 			RenderSystem.setShaderFogEnd(4);

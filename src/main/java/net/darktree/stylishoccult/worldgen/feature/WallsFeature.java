@@ -40,7 +40,6 @@ public class WallsFeature extends SimpleFeature<DefaultFeatureConfig> {
 		if (RandUtils.nextBool(StylishOccult.SETTING.wall_chance, random) && world.getBlockState(target).isSolidBlock(world, target)) {
 			generateWall(getAxis(random), world, target, RandUtils.nextInt(2, 5, random), (float) RandUtils.nextInt(83, 90, random), random);
 			decorate(world, target, random);
-			this.debugWrite(target);
 		}
 
 		return false;

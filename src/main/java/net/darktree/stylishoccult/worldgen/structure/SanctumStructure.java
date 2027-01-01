@@ -83,7 +83,7 @@ public class SanctumStructure extends Structure {
 	}
 
 	private static boolean verifyPlacementPosition(Context context, HeightLimitView view, ChunkPos pos, int y, int depth, int clearance) {
-		VerticalBlockSample sample = context.chunkGenerator().getColumnSample(pos.getCenterX(), pos.getCenterZ(), view, context.noiseConfig());
+		VerticalBlockSample sample = context.chunkGenerator().getColumnSample(pos.getStartX(), pos.getStartZ(), view, context.noiseConfig());
 
 		for (int i = 0; i < clearance; i ++) {
 			if (!sample.getState(y + i).isAir()) {

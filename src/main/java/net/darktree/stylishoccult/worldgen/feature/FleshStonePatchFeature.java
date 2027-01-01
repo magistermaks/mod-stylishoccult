@@ -10,7 +10,6 @@ import net.minecraft.world.gen.feature.ConfiguredFeature;
 import net.minecraft.world.gen.feature.OreConfiguredFeatures;
 import net.minecraft.world.gen.feature.OreFeature;
 import net.minecraft.world.gen.feature.OreFeatureConfig;
-import net.minecraft.world.gen.feature.util.FeatureContext;
 import net.minecraft.world.gen.placementmodifier.*;
 
 import java.util.List;
@@ -19,13 +18,6 @@ public class FleshStonePatchFeature extends OreFeature implements SimpleFeatureP
 
 	public FleshStonePatchFeature(Codec<OreFeatureConfig> codec) {
 		super(codec);
-	}
-
-	@Override
-	public boolean generate(FeatureContext<OreFeatureConfig> context) {
-		boolean generated = super.generate(context);
-		if (generated) this.debugWrite(context.getOrigin());
-		return generated;
 	}
 
 	@Override

@@ -57,7 +57,6 @@ public class BoulderFeature extends SimpleFeature<DefaultFeatureConfig> {
 			}
 		}
 
-		this.debugWrite(target);
 		return false;
 	}
 

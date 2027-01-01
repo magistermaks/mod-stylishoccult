@@ -54,13 +54,10 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 				BlockPos floor = source.down();
 				if (world.getBlockState(floor).getBlock() == Blocks.NETHERRACK) {
-
 					boolean hasSource = generateSource(world, random, source);
 					placeBlock(world, vent, VENT.with(SparkVentBlock.ACTIVE, hasSource));
 
-					this.debugWrite(pos);
 					return true;
-
 				}
 			}
 		}
