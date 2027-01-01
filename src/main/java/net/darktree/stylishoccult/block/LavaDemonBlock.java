@@ -13,7 +13,10 @@ import net.darktree.stylishoccult.loot.LootManager;
 import net.darktree.stylishoccult.loot.LootTables;
 import net.darktree.stylishoccult.sounds.Sounds;
 import net.darktree.stylishoccult.tag.ModTags;
-import net.darktree.stylishoccult.utils.*;
+import net.darktree.stylishoccult.utils.BlockUtils;
+import net.darktree.stylishoccult.utils.Directions;
+import net.darktree.stylishoccult.utils.RandUtils;
+import net.darktree.stylishoccult.utils.RegUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.block.*;
@@ -167,9 +170,6 @@ public class LavaDemonBlock extends BlockWithEntity implements MutableHardness, 
 		if (world.isClient) {
 			return;
 		}
-
-		// Cleansing
-		OccultHelper.cleanseAround(world, pos, 4, 4, 20);
 
 		// Spreading
 		if (state.get(CAN_SPREAD)) {

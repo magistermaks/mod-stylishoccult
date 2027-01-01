@@ -39,29 +39,6 @@ public class OccultHelper {
 		corrupt(world, target);
 	}
 
-	public static boolean cleanseAround(World world, BlockPos pos, int ra, int rb, int power) {
-		Random random = world.getRandom();
-
-		int x = RandUtils.nextInt(-ra, ra, random);
-		int y = RandUtils.nextInt(-rb, rb, random);
-		int z = RandUtils.nextInt(-ra, ra, random);
-
-		BlockPos target = pos.add(x, y, z);
-		BlockState state = world.getBlockState(target);
-		Block block = state.getBlock();
-
-		if (block instanceof ImpureBlock impurity) {
-			int level = impurity.impurityLevel(state);
-
-			if (world.random.nextInt(level) < world.random.nextInt(power)) {
-				impurity.cleanse(world, target, state);
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	public static void corrupt(World world, BlockPos target) {
 		BlockState state = world.getBlockState(target);
 		float hardness = state.getHardness(world, target);
