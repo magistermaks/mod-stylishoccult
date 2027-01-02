@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.block.occult;
 
-import net.darktree.interference.Voxels;
 import net.darktree.stylishoccult.block.SparkVentBlock;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.FullFleshBlock;
@@ -8,10 +7,7 @@ import net.darktree.stylishoccult.block.occult.api.ImpureBlock;
 import net.darktree.stylishoccult.entity.ModEntities;
 import net.darktree.stylishoccult.entity.SporeEntity;
 import net.darktree.stylishoccult.sounds.Sounds;
-import net.darktree.stylishoccult.utils.Directions;
-import net.darktree.stylishoccult.utils.OccultHelper;
-import net.darktree.stylishoccult.utils.RegUtil;
-import net.darktree.stylishoccult.utils.SimpleBlock;
+import net.darktree.stylishoccult.utils.*;
 import net.minecraft.block.*;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.ItemPlacementContext;
@@ -27,13 +23,12 @@ import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3f;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
-
-import java.util.Random;
 
 public class VentBlock extends SimpleBlock implements FoliageFleshBlock, ImpureBlock {
 
@@ -170,11 +165,6 @@ public class VentBlock extends SimpleBlock implements FoliageFleshBlock, ImpureB
 	@Override
 	public void cleanse(World world, BlockPos pos, BlockState state) {
 		OccultHelper.cleanseFlesh(world, pos, state);
-	}
-
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 10 * (state.get(ACTIVE) ? 2 : 1);
 	}
 
 }

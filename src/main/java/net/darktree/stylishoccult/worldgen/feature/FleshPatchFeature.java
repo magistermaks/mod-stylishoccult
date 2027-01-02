@@ -6,7 +6,6 @@ import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.utils.SimpleFeatureProvider;
 import net.minecraft.world.gen.feature.*;
-import net.minecraft.world.gen.feature.util.FeatureContext;
 import net.minecraft.world.gen.placementmodifier.BiomePlacementModifier;
 import net.minecraft.world.gen.placementmodifier.CountPlacementModifier;
 import net.minecraft.world.gen.placementmodifier.PlacementModifier;
@@ -18,13 +17,6 @@ public class FleshPatchFeature extends OreFeature implements SimpleFeatureProvid
 
 	public FleshPatchFeature(Codec<OreFeatureConfig> codec) {
 		super(codec);
-	}
-
-	@Override
-	public boolean generate(FeatureContext<OreFeatureConfig> context) {
-			boolean generated = super.generate(context);
-			if (generated) this.debugWrite(context.getOrigin());
-			return generated;
 	}
 
 	@Override

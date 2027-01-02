@@ -32,10 +32,9 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.10.8",
-		"fabric": ">=0.30.0",
-		"minecraft": "1.18.2",
-		"interference": ">=1.5.0",
-		"java": ">=17",
+		"fabric": ">=0.77.0",
+		"minecraft": "1.19.2",
+		"interference": ">=1.4.2",
 		"patchouli": "*"
 	},
 	"custom": {

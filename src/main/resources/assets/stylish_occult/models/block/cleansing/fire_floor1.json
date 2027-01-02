@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:block/template_fire_floor",
+    "textures": {
+        "fire": "stylish_occult:block/cleansing_fire/1"
+    }
+}

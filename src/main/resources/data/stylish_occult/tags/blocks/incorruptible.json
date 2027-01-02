@@ -2,6 +2,9 @@
 	"replace": false,
 	"values": [
 		"stylish_occult:runestone_altar_plate",
-		"stylish_occult:runestone_table"
+		"stylish_occult:runestone_table",
+		"minecraft:fire",
+		"minecraft:soul_fire",
+		"stylish_occult:cleansing_fire"
 	]
 }

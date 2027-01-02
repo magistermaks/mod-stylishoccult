@@ -1,28 +1,23 @@
 package net.darktree.stylishoccult.block.occult;
 
-import net.darktree.interference.Voxels;
 import net.darktree.interference.api.FluidReplaceable;
 import net.darktree.stylishoccult.block.BuildingBlock;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.FullFleshBlock;
 import net.darktree.stylishoccult.block.occult.api.ImpureBlock;
 import net.darktree.stylishoccult.sounds.Sounds;
-import net.darktree.stylishoccult.utils.BlockUtils;
-import net.darktree.stylishoccult.utils.OccultHelper;
-import net.darktree.stylishoccult.utils.RandUtils;
-import net.darktree.stylishoccult.utils.RegUtil;
+import net.darktree.stylishoccult.utils.*;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Material;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
-
-import java.util.Random;
 
 public class WormsBlock extends BuildingBlock implements ImpureBlock, FoliageFleshBlock, FluidReplaceable {
 
@@ -63,11 +58,6 @@ public class WormsBlock extends BuildingBlock implements ImpureBlock, FoliageFle
 	@Override
 	public void cleanse(World world, BlockPos pos, BlockState state) {
 		OccultHelper.cleanseFlesh(world, pos, state);
-	}
-
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 2;
 	}
 
 }

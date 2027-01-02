@@ -19,9 +19,17 @@
 		"sanctum": {
 			"trigger": "minecraft:location",
 			"conditions": {
-				"location": {
-					"feature": "stylish_occult:sanctum"
-				}
+				"player": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"location": {
+								"structure": "stylish_occult:sanctum"
+							}
+						}
+					}
+				]
 			}
 		}
 	},

@@ -13,6 +13,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
@@ -21,7 +22,6 @@ import net.minecraft.world.gen.placementmodifier.CountMultilayerPlacementModifie
 import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 
 import java.util.List;
-import java.util.Random;
 
 public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
@@ -54,13 +54,10 @@ public class SparkVentFeature extends SimpleFeature<DefaultFeatureConfig> {
 
 				BlockPos floor = source.down();
 				if (world.getBlockState(floor).getBlock() == Blocks.NETHERRACK) {
-
 					boolean hasSource = generateSource(world, random, source);
 					placeBlock(world, vent, VENT.with(SparkVentBlock.ACTIVE, hasSource));
 
-					this.debugWrite(pos);
 					return true;
-
 				}
 			}
 		}

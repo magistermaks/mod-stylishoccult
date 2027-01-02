@@ -1,0 +1,8 @@
+{
+	"type": "stylish_occult:stonehenge",
+	"start_pool": "stylish_occult:stonehenge/start",
+	"biomes": "#stylish_occult:has_structure/stonehenge",
+	"step": "surface_structures",
+	"terrain_adaptation": "none",
+	"spawn_overrides": {}
+}

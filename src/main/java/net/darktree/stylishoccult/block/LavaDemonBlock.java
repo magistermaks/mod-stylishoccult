@@ -13,7 +13,10 @@ import net.darktree.stylishoccult.loot.LootManager;
 import net.darktree.stylishoccult.loot.LootTables;
 import net.darktree.stylishoccult.sounds.Sounds;
 import net.darktree.stylishoccult.tag.ModTags;
-import net.darktree.stylishoccult.utils.*;
+import net.darktree.stylishoccult.utils.BlockUtils;
+import net.darktree.stylishoccult.utils.Directions;
+import net.darktree.stylishoccult.utils.RandUtils;
+import net.darktree.stylishoccult.utils.RegUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.block.*;
@@ -35,11 +38,11 @@ import net.minecraft.state.property.IntProperty;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 
 import java.util.List;
-import java.util.Random;
 
 public class LavaDemonBlock extends BlockWithEntity implements MutableHardness, DefaultLoot {
 
@@ -67,8 +70,8 @@ public class LavaDemonBlock extends BlockWithEntity implements MutableHardness, 
 	}
 
 	@Override
-	public void onStacksDropped(BlockState state, ServerWorld world, BlockPos pos, ItemStack stack) {
-		super.onStacksDropped(state, world, pos, stack);
+	public void onStacksDropped(BlockState state, ServerWorld world, BlockPos pos, ItemStack stack, boolean experience) {
+		super.onStacksDropped(state, world, pos, stack, experience);
 
 		int i = switch (state.get(PART)) {
 			case BODY -> RandUtils.nextInt(1, 3, world.random);
@@ -168,9 +171,6 @@ public class LavaDemonBlock extends BlockWithEntity implements MutableHardness, 
 			return;
 		}
 
-		// Cleansing
-		OccultHelper.cleanseAround(world, pos, 4, 4, 20);
-
 		// Spreading
 		if (state.get(CAN_SPREAD)) {
 			BlockPos target = pos.offset(RandUtils.pickFromEnum(Direction.class, random));
@@ -255,7 +255,7 @@ public class LavaDemonBlock extends BlockWithEntity implements MutableHardness, 
 	public BlockState getPartPlacementState(LavaDemonPart part, ItemPlacementContext context) {
 		World world = context.getWorld();
 		BlockPos pos = context.getBlockPos();
-		Random random = new Random(pos.asLong());
+		Random random = Random.create(pos.asLong());
 
 		return getDefaultState().with(MATERIAL, getDisguise(world, pos, random)).with(ANGER, 2).with(PART, part);
 	}

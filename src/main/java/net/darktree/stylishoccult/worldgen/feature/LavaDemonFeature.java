@@ -10,6 +10,7 @@ import net.darktree.stylishoccult.tag.ModTags;
 import net.darktree.stylishoccult.utils.SimpleFeature;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.gen.YOffset;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
@@ -21,7 +22,6 @@ import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 import net.minecraft.world.gen.placementmodifier.SquarePlacementModifier;
 
 import java.util.List;
-import java.util.Random;
 
 public class LavaDemonFeature extends SimpleFeature<DefaultFeatureConfig> {
 

@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		{
+			"item": "stylish_occult:blazing_lava_shard"
+		},
+		{
+			"item": "minecraft:flint_and_steel"
+		}
+	],
+	"result": {
+		"item": "stylish_occult:blazing_flint_and_steel"
+	}
+}

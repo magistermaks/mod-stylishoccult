@@ -1,0 +1,8 @@
+{
+	"type": "stylish_occult:sanctum",
+	"start_pool": "stylish_occult:sanctum/start",
+	"biomes": "#stylish_occult:has_structure/sanctum",
+	"step": "surface_structures",
+	"terrain_adaptation": "beard_thin",
+	"spawn_overrides": {}
+}

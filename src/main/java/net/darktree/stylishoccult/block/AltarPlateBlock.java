@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.block;
 
-import net.darktree.interference.Voxels;
 import net.darktree.interference.api.DropsItself;
 import net.darktree.stylishoccult.block.entity.BlockEntities;
 import net.darktree.stylishoccult.block.entity.altar.AltarPlateBlockEntity;
@@ -8,6 +7,7 @@ import net.darktree.stylishoccult.block.rune.VerticalRuneLink;
 import net.darktree.stylishoccult.script.element.StackElement;
 import net.darktree.stylishoccult.utils.BlockUtils;
 import net.darktree.stylishoccult.utils.Utils;
+import net.darktree.stylishoccult.utils.Voxels;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.block.*;
@@ -25,6 +25,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
@@ -33,7 +34,6 @@ import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Random;
 
 public class AltarPlateBlock extends BlockWithEntity implements DropsItself, VerticalRuneLink {
 

@@ -21,7 +21,7 @@ public abstract class BackgroundRendererMixin {
 
 	@Inject(method="render", at=@At(value="FIELD", opcode=Opcodes.PUTSTATIC, target="Lnet/minecraft/client/render/BackgroundRenderer;blue:F", ordinal=1))
 	private static void stylish_render(Camera camera, float tickDelta, ClientWorld world, int i, float f, CallbackInfo ci) {
-		if (SubmersionExtension.under_blood) {
+		if (SubmersionExtension.drawBloodOverlay) {
 			red = 0.3f;
 			green = 0.0f;
 			blue = 0.0f;
@@ -29,8 +29,8 @@ public abstract class BackgroundRendererMixin {
 	}
 
 	@Inject(method="applyFog", at=@At("TAIL"))
-	private static void stylish_applyFog(Camera camera, BackgroundRenderer.FogType fogType, float viewDistance, boolean thickFog, CallbackInfo info) {
-		if (SubmersionExtension.under_blood) {
+	private static void stylish_applyFog(Camera camera, BackgroundRenderer.FogType fogType, float viewDistance, boolean thickFog, float tickDelta, CallbackInfo ci) {
+		if (SubmersionExtension.drawBloodOverlay) {
 			RenderSystem.setShaderFogStart(1);
 			RenderSystem.setShaderFogEnd(4);
 		}

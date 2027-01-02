@@ -35,7 +35,7 @@ public class WailaPlugin implements IWailaPlugin {
 		@Override
 		public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
 			if (accessor.getBlockEntity() instanceof OccultCauldronBlockEntity cauldron) {
-				tooltip.add(Utils.tooltip("waila_cauldron_amount", cauldron.getStorage().getAmount()));
+				tooltip.addLine(Utils.tooltip("waila_cauldron_amount", cauldron.getStorage().getAmount()));
 			}
 		}
 

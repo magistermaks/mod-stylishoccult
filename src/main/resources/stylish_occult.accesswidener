@@ -35,3 +35,6 @@ accessible   field   net/minecraft/block/AbstractCauldronBlock   RAYCAST_SHAPE  
 
 # To avoid code duplication (cauldron outline voxel shape)
 accessible   field   net/minecraft/block/AbstractCauldronBlock   OUTLINE_SHAPE   Lnet/minecraft/util/shape/VoxelShape;
+
+# Our jigsaws are special and need speical care
+extendable   class   net/minecraft/world/gen/structure/JigsawStructure

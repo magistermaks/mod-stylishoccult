@@ -33,7 +33,7 @@ public abstract class PlayerEntityClientMixin implements PlayerEntityClientDuck 
 	public void stylish_startHeartbeatSound() {
 		if(((PlayerEntity) (Object) this).world.isClient) {
 			if(heartbeat == null || !MinecraftClient.getInstance().getSoundManager().isPlaying(heartbeat)) {
-				heartbeat = new HeartbeatSoundInstance((PlayerEntityMadnessDuck) this);
+				heartbeat = new HeartbeatSoundInstance((PlayerEntity) (Object) this);
 				MinecraftClient.getInstance().getSoundManager().play(heartbeat);
 			}
 		}

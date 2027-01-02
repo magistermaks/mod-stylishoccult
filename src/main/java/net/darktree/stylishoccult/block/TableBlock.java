@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.block;
 
-import net.darktree.interference.Voxels;
 import net.darktree.interference.api.DropsItself;
 import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.block.entity.rune.RuneBlockAttachment;
@@ -10,6 +9,7 @@ import net.darktree.stylishoccult.block.rune.VerticalRuneLink;
 import net.darktree.stylishoccult.script.element.StackElement;
 import net.darktree.stylishoccult.script.engine.Script;
 import net.darktree.stylishoccult.utils.Directions;
+import net.darktree.stylishoccult.utils.Voxels;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
@@ -17,7 +17,7 @@ import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.TranslatableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -51,7 +51,7 @@ public class TableBlock extends EntryRuneBlock implements DropsItself, VerticalR
 
 	@Override
 	public MutableText getName() {
-		return new TranslatableText(getTranslationKey());
+		return Text.translatable(getTranslationKey());
 	}
 
 	@Override

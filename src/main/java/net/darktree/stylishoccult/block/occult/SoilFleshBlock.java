@@ -28,11 +28,6 @@ public class SoilFleshBlock extends FullFleshBlock implements ImpureBlock {
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return 32;
-	}
-
-	@Override
 	public LootTable getDefaultLootTable() {
 		return LootTables.GENERIC_FLESH;
 	}

@@ -10,7 +10,7 @@
 		"description": {
 			"translate": "advancements.stylish_occult.madness.description"
 		},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": true,
 		"hidden": false

@@ -5,8 +5,7 @@ import net.minecraft.block.CandleBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 /**
  * This class is used to represent the candles in the outer altar ring

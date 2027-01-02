@@ -4,21 +4,20 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.block.StairsBlock;
-import net.minecraft.structure.Structure;
 import net.minecraft.structure.StructurePlacementData;
+import net.minecraft.structure.StructureTemplate;
 import net.minecraft.structure.processor.StructureProcessor;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Random;
 
 public abstract class SimpleStructureProcessor extends StructureProcessor {
 
 	@Override
-	public Structure.StructureBlockInfo process(WorldView worldView, BlockPos pos1, BlockPos pos2, Structure.StructureBlockInfo info1, Structure.StructureBlockInfo info2, StructurePlacementData data) {
+	public StructureTemplate.StructureBlockInfo process(WorldView worldView, BlockPos pos1, BlockPos pos2, StructureTemplate.StructureBlockInfo info1, StructureTemplate.StructureBlockInfo info2, StructurePlacementData data) {
 		final BlockState state = process(data.getRandom(info2.pos), info2.state.getBlock(), info2.state);
-		return state != null ? new Structure.StructureBlockInfo(info2.pos, state, info2.nbt) : info2;
+		return state != null ? new StructureTemplate.StructureBlockInfo(info2.pos, state, info2.nbt) : info2;
 	}
 
 	@Nullable

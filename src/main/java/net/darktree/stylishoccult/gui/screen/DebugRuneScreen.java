@@ -19,7 +19,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.text.LiteralText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.math.BlockPos;
 
@@ -150,10 +150,10 @@ public class DebugRuneScreen extends CottonClientScreen {
 				String tip = view.getTooltip();
 
 				if (tip != null) {
-					builder.add(new LiteralText(view.getBody()));
+					builder.add(Text.literal(view.getBody()));
 
 					if (advanced) {
-						builder.add(new LiteralText(tip).formatted(Formatting.GRAY));
+						builder.add(Text.literal(tip).formatted(Formatting.GRAY));
 					}
 				}
 			});

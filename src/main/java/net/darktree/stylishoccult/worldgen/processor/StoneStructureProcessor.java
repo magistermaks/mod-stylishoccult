@@ -7,8 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.structure.processor.StructureProcessorType;
-
-import java.util.Random;
+import net.minecraft.util.math.random.Random;
 
 public class StoneStructureProcessor extends SimpleStructureProcessor {
 	public static final StructureProcessorType<?> INSTANCE = WorldGen.addProcessorType("stone", StoneStructureProcessor::new);

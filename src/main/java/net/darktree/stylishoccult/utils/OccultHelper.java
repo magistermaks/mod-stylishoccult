@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.utils;
 
-import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.block.occult.*;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
@@ -19,9 +18,8 @@ import net.minecraft.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
-
-import java.util.Random;
 
 public class OccultHelper {
 
@@ -31,36 +29,13 @@ public class OccultHelper {
 		if (far) {
 			int i = 0;
 
-			while (random.nextInt(4) == 0 && (i < 5)) {
+			while (random.nextInt(4) == 0 && (i < 4)) {
 				target = target.offset(RandUtils.pickFromEnum(Direction.class, random));
 				i++;
 			}
 		}
 
 		corrupt(world, target);
-	}
-
-	public static boolean cleanseAround(World world, BlockPos pos, int ra, int rb, int power) {
-		Random random = world.getRandom();
-
-		int x = RandUtils.nextInt(-ra, ra, random);
-		int y = RandUtils.nextInt(-rb, rb, random);
-		int z = RandUtils.nextInt(-ra, ra, random);
-
-		BlockPos target = pos.add(x, y, z);
-		BlockState state = world.getBlockState(target);
-		Block block = state.getBlock();
-
-		if (block instanceof ImpureBlock impurity) {
-			int level = impurity.impurityLevel(state);
-
-			if (world.random.nextInt(level) < world.random.nextInt(power)) {
-				impurity.cleanse(world, target, state);
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	public static void corrupt(World world, BlockPos target) {
@@ -162,7 +137,7 @@ public class OccultHelper {
 				if (state.isIn(BlockTags.LEAVES)) return LeavesFleshBlock.getStateToFit(world, pos);
 				if (state.isIn(ModTags.TOP_SOIL) && RandUtils.nextBool(80, random)) return ModBlocks.SOIL_FLESH.getDefaultState();
 
-				return ModBlocks.FLESH_PASSIVE.getDefaultState().with(PassiveFleshBlock.BLOODY, RandUtils.nextBool(StylishOccult.SETTING.bloody_flesh_chance, world.random));
+				return ModBlocks.FLESH_PASSIVE.getDefaultState();
 			}
 		}
 

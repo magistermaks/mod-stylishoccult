@@ -8,8 +8,8 @@ public interface ImpureBlock {
 
 	void cleanse(World world, BlockPos pos, BlockState state);
 
-	default int impurityLevel(BlockState state) {
-		return 1;
+	default boolean canSpread() {
+		return false;
 	}
 
 }

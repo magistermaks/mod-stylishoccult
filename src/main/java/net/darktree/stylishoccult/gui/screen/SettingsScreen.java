@@ -18,7 +18,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.LiteralText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
 import java.util.Arrays;
@@ -109,14 +109,14 @@ public class SettingsScreen<T> extends CottonClientScreen {
 			WSimpleLabel title = new WSimpleLabel("config." + property.key + ".title", HorizontalAlignment.LEFT);
 			title.setVerticalAlignment(VerticalAlignment.CENTER);
 			title.setTooltip((builder, advanced) -> {
-				Arrays.stream(ScreenHelper.text("config." + property.key + ".description").getString().split("\n")).map(LiteralText::new).forEach(builder::add);
+				Arrays.stream(ScreenHelper.text("config." + property.key + ".description").getString().split("\n")).map(Text::literal).forEach(builder::add);
 
 				if (property.requiresRestart) {
 					builder.add(ScreenHelper.text("config.restart").formatted(Formatting.RED));
 				}
 
 				if (advanced) {
-					builder.add(new LiteralText(property.key).formatted(Formatting.DARK_GRAY));
+					builder.add(Text.literal(property.key).formatted(Formatting.DARK_GRAY));
 				}
 			});
 			option.add(title, 0, 0, 48, 6);

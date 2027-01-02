@@ -2,10 +2,11 @@ package net.darktree.stylishoccult.utils;
 
 import net.minecraft.tag.TagKey;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryEntry;
 
-import java.util.Random;
+import java.util.List;
 
 public class RandUtils {
 
@@ -41,6 +42,13 @@ public class RandUtils {
 	 */
 	public static <E> E pickFromArray(E[] array, Random random) {
 		return array[random.nextInt(array.length)];
+	}
+
+	/**
+	 * Pick a random element from a Java list
+	 */
+	public static <E> E pickFromList(List<E> list, Random random) {
+		return list.get(random.nextInt(list.size()));
 	}
 
 	/**
