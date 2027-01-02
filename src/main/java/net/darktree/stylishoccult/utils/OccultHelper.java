@@ -1,6 +1,5 @@
 package net.darktree.stylishoccult.utils;
 
-import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.block.ModBlocks;
 import net.darktree.stylishoccult.block.occult.*;
 import net.darktree.stylishoccult.block.occult.api.FoliageFleshBlock;
@@ -30,7 +29,7 @@ public class OccultHelper {
 		if (far) {
 			int i = 0;
 
-			while (random.nextInt(4) == 0 && (i < 5)) {
+			while (random.nextInt(4) == 0 && (i < 4)) {
 				target = target.offset(RandUtils.pickFromEnum(Direction.class, random));
 				i++;
 			}
@@ -138,7 +137,7 @@ public class OccultHelper {
 				if (state.isIn(BlockTags.LEAVES)) return LeavesFleshBlock.getStateToFit(world, pos);
 				if (state.isIn(ModTags.TOP_SOIL) && RandUtils.nextBool(80, random)) return ModBlocks.SOIL_FLESH.getDefaultState();
 
-				return ModBlocks.FLESH_PASSIVE.getDefaultState().with(PassiveFleshBlock.BLOODY, RandUtils.nextBool(StylishOccult.SETTING.bloody_flesh_chance, world.random));
+				return ModBlocks.FLESH_PASSIVE.getDefaultState();
 			}
 		}
 

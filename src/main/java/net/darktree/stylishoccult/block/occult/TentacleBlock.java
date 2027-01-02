@@ -123,11 +123,6 @@ public class TentacleBlock extends SimpleBlock implements ImpureBlock, FoliageFl
 		return isValid( up, size ) || isValid( down, size );
 	}
 
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 13 + state.get(SIZE);
-	}
-
 	public boolean isStatic( WorldAccess world, BlockPos pos ) {
 		BlockState state = world.getBlockState(pos);
 		return (state.getBlock() instanceof TentacleBlock) ? state.get(STATIC) : false;

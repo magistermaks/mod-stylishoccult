@@ -74,9 +74,4 @@ public class EyeBlock extends BuildingBlock implements ImpureBlock, FoliageFlesh
 		OccultHelper.cleanseFlesh(world, pos, state);
 	}
 
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 8;
-	}
-
 }

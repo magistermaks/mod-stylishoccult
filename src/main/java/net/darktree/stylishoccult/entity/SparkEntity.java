@@ -4,6 +4,7 @@ import net.darktree.stylishoccult.StylishOccult;
 import net.darktree.stylishoccult.entity.damage.ModDamageSource;
 import net.darktree.stylishoccult.entity.goal.FollowSporeGoal;
 import net.darktree.stylishoccult.utils.OccultHelper;
+import net.darktree.stylishoccult.utils.Utils;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
@@ -26,6 +27,7 @@ import net.minecraft.world.World;
 
 public class SparkEntity extends HostileEntity {
 
+	private Vec3d fixedTarget = null;
 	private BlockPos wanderTargetPoint;
 	private int maxAge;
 	private Vec3d direction;
@@ -39,6 +41,10 @@ public class SparkEntity extends HostileEntity {
 
 	public void setVentDirection(Direction direction, float power) {
 		this.direction = new Vec3d( direction.getOffsetX(), direction.getOffsetY(), direction.getOffsetZ() ).multiply(power);
+	}
+
+	public void setFixedTarget(Vec3d target) {
+		fixedTarget = target;
 	}
 
 	@Override
@@ -144,15 +150,15 @@ public class SparkEntity extends HostileEntity {
 	}
 
 	protected boolean hasTarget() {
-		return this.getTarget() != null;
-	}
-
-	protected Vec3d getTargetPosition() {
-		return this.getTarget().getPos();
+		return fixedTarget != null && this.getTarget() != null;
 	}
 
 	protected Box getTargetBoundingBox() {
-		return this.getTarget().getBoundingBox();
+		return fixedTarget != null ? Utils.box(0, 0, 0, 16, 16, 16).offset(fixedTarget) : this.getTarget().getBoundingBox();
+	}
+
+	protected Vec3d getTargetPosition() {
+		return fixedTarget != null ? fixedTarget : this.getTarget().getPos();
 	}
 
 	protected void tryAttackTarget() {

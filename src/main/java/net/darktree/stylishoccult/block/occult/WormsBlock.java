@@ -60,9 +60,4 @@ public class WormsBlock extends BuildingBlock implements ImpureBlock, FoliageFle
 		OccultHelper.cleanseFlesh(world, pos, state);
 	}
 
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 2;
-	}
-
 }

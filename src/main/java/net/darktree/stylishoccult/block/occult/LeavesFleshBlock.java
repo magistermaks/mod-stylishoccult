@@ -36,11 +36,6 @@ public class LeavesFleshBlock extends LeavesBlock implements ImpureBlock, Foliag
 		OccultHelper.cleanseFlesh(world, pos, state);
 	}
 
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 20;
-	}
-
 	public static BlockState getStateToFit(World world, BlockPos pos) {
 		BlockState state = world.getBlockState(pos);
 		final int distance = (state.getBlock() instanceof LeavesBlock) && state.contains(DISTANCE) ? state.get(DISTANCE) : 7;

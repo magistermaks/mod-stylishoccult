@@ -71,7 +71,7 @@ public class GooFleshBlock extends SimpleBlock implements ImpureBlock {
 
 	@Override
 	public void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-		if (StylishOccult.SETTING.infinite_flesh_growth) {
+		if (canSpread()) {
 			BlockPos target = pos.offset(RandUtils.pickFromEnum(Direction.class, random));
 			BlockState targetState = world.getBlockState(target);
 
@@ -92,8 +92,8 @@ public class GooFleshBlock extends SimpleBlock implements ImpureBlock {
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return 12;
+	public boolean canSpread() {
+		return StylishOccult.SETTING.infinite_flesh_growth;
 	}
 
 	@Override

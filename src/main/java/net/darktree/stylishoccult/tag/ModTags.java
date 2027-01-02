@@ -15,14 +15,20 @@ public class ModTags {
 	// lists all flesh blocks
 	public static TagKey<Block> FLESH = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("flesh"));
 
+	// Blocks that activate neighboring flesh
+	public static TagKey<Block> FLESH_EVOLUTION_FACTOR = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("flesh_evolution_factor"));
+
 	// empty by default, blocks in this list are made corruptible
 	public static TagKey<Block> CORRUPTIBLE = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("corruptible"));
 
-	// empty by default, blocks in this list are made incorruptible
+	// blocks in this list are made incorruptible
 	public static TagKey<Block> INCORRUPTIBLE = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("incorruptible"));
 
 	// block that can be found in boulder features
 	public static TagKey<Block> BOULDER_FILLER = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("boulder_filler"));
+
+	// all fluids that should use the blood overlays
+	public static TagKey<Block> BLOODY = TagKey.of(Registry.BLOCK_KEY, ModIdentifier.of("bloody"));
 
 	// all fluids that should use the blood overlays
 	public static TagKey<Fluid> BLOOD = TagKey.of(Registry.FLUID_KEY, ModIdentifier.of("blood"));

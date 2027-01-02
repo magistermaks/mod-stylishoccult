@@ -55,6 +55,7 @@ public class ModBlocks {
 	public static final Block WORMS_FLESH = RegUtil.block("flesh_worms", new WormsBlock());
 	public static final Block EYES_BLOCK = RegUtil.block("eyes_block", new BuildingBlock(RegUtil.settings(Material.ORGANIC_PRODUCT, Sounds.FLESH, 0.8F, 0.8F, false)));
 	public static final Block FLESH_PASSIVE = RegUtil.block("flesh_passive", new PassiveFleshBlock());
+	public static final Block CLEANSING_FIRE = RegUtil.block("cleansing_fire", new CleansingFireBlock(FabricBlockSettings.of(Material.FIRE, MapColor.BRIGHT_RED).noCollision().breakInstantly().luminance(state -> 15).sounds(BlockSoundGroup.WOOL)));
 
 	// simple building blocks
 	public static final Block STONE_FLESH = RegUtil.block("flesh_stone", new FleshStone(RegUtil.settings(Material.STONE, BlockSoundGroup.STONE, 2.5f, 6.5f, true).requiresTool()));
@@ -152,6 +153,7 @@ public class ModBlocks {
 		BlockRenderLayerMap.INSTANCE.putBlock(NETHER_FERN, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(GROWTH, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(WORMS_FLESH, RenderLayer.getCutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(CLEANSING_FIRE, RenderLayer.getCutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(GOO_FLESH, RenderLayer.getTranslucent());
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), runestones);
 

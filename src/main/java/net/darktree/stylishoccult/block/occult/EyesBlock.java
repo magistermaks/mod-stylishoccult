@@ -104,11 +104,6 @@ public class EyesBlock extends SimpleBlock implements ImpureBlock, FoliageFleshB
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return state.get(SIZE) + 2;
-	}
-
-	@Override
 	public LootTable getDefaultLootTable() {
 		return LootTables.EYES_BlOCK;
 	}

@@ -5,5 +5,5 @@ package net.darktree.stylishoccult.overlay;
  * all of that logic is implemented in mixins, not this package.
  */
 public class SubmersionExtension {
-	public static boolean under_blood = false;
+	public static boolean drawBloodOverlay = false;
 }

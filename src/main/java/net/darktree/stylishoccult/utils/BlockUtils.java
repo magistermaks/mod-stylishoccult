@@ -3,6 +3,7 @@ package net.darktree.stylishoccult.utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.tag.TagKey;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.BlockView;
@@ -29,6 +30,16 @@ public class BlockUtils {
 			BlockState state = world.getBlockState(origin.offset(direction));
 
 			if (state.isAir()) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public static boolean touchesTagged(World world, BlockPos pos, TagKey<Block> tag) {
+		for (Direction dir : Directions.ALL) {
+			if (world.getBlockState(pos.offset(dir)).isIn(tag)) {
 				return true;
 			}
 		}

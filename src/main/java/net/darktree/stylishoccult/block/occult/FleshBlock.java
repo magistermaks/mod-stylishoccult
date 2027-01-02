@@ -37,8 +37,8 @@ public class FleshBlock extends FullFleshBlock implements ImpureBlock {
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return 30;
+	public boolean canSpread() {
+		return true;
 	}
 
 	@Override

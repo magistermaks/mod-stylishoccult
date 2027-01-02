@@ -118,9 +118,6 @@ public class Settings {
 	@Config.Entry(group="other", min=0)
 	public float spore_selfharm = 0.4f;
 
-	@Config.Entry(group="other", min=0, max=100)
-	public float bloody_flesh_chance = 12.5f;
-
 	@Config.Entry(group="other")
 	public boolean infinite_flesh_growth = false;
 

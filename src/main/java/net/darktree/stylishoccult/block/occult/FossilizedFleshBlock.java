@@ -69,11 +69,6 @@ public class FossilizedFleshBlock extends FullFleshBlock implements ImpureBlock 
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return 16;
-	}
-
-	@Override
 	public LootTable getDefaultLootTable() {
 		return LootTables.BONE_FLESH;
 	}

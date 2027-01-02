@@ -234,8 +234,8 @@ public class GrowthBlock extends SimpleBlock implements ImpureBlock, FluidReplac
 	}
 
 	@Override
-	public int impurityLevel(BlockState state) {
-		return (getSideCount(state) + state.get(SIZE)) * 3;
+	public boolean canSpread() {
+		return true;
 	}
 
 }

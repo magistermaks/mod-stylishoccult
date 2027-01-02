@@ -167,9 +167,4 @@ public class VentBlock extends SimpleBlock implements FoliageFleshBlock, ImpureB
 		OccultHelper.cleanseFlesh(world, pos, state);
 	}
 
-	@Override
-	public int impurityLevel(BlockState state) {
-		return 10 * (state.get(ACTIVE) ? 2 : 1);
-	}
-
 }

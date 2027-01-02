@@ -6,7 +6,6 @@ import net.darktree.stylishoccult.entity.goal.FollowLanternGoal;
 import net.darktree.stylishoccult.entity.goal.FollowSparkGoal;
 import net.darktree.stylishoccult.particles.Particles;
 import net.darktree.stylishoccult.sounds.Sounds;
-import net.darktree.stylishoccult.utils.Utils;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -16,13 +15,9 @@ import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.math.Box;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class SporeEntity extends SparkEntity {
-
-	Vec3d fixedTarget = null;
 
 	public SporeEntity(EntityType<? extends HostileEntity> entityType, World world) {
 		super(entityType, world);
@@ -66,33 +61,6 @@ public class SporeEntity extends SparkEntity {
 	@Override
 	protected SoundEvent getDeathSound() {
 		return SoundEvents.BLOCK_HONEY_BLOCK_BREAK;
-	}
-
-	public void setFixedTarget(Vec3d target) {
-		fixedTarget = target;
-	}
-
-	@Override
-	protected Box getTargetBoundingBox() {
-		return fixedTarget != null ? Utils.box(0, 0, 0, 16, 16, 16).offset(fixedTarget) : super.getTargetBoundingBox();
-	}
-
-	@Override
-	protected Vec3d getTargetPosition() {
-		return fixedTarget != null ? fixedTarget : super.getTargetPosition();
-	}
-
-	@Override
-	protected void tryAttackTarget() {
-		if (fixedTarget != null) {
-			dealDamage();
-		}else{
-			super.tryAttackTarget();
-		}
-	}
-
-	protected boolean hasTarget() {
-		return fixedTarget != null || super.hasTarget();
 	}
 
 }
